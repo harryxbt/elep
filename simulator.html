@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elephant Spotter - ELEP 3D Simulator</title>
+    <link rel="stylesheet" href="simulator.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div class="game-container">
+        <div class="hud">
+            <div class="score">Elephants Addressed: <span id="score">0</span>/8</div>
+            <button class="back-btn" onclick="goHome()">Back to ELEP</button>
+            <div class="instructions">
+                Use WASD to move, Mouse to look around. Click on elephants to acknowledge them!
+                <br><small>There are obvious elephants around the room - address each one!</small>
+            </div>
+        </div>
+        
+        <canvas id="gameCanvas"></canvas>
+        
+        <div class="crosshair">+</div>
+        
+        <div class="victory-modal" id="victoryModal" style="display: none;">
+            <div class="modal-content">
+                <h2>🎉 You Addressed All The Elephants! 🐘</h2>
+                <p>You successfully acknowledged every elephant in the room!</p>
+                <p>No more elephants left unaddressed!</p>
+                <p>Now you're ready to invest in $ELEP!</p>
+                <button onclick="goHome()">Return to ELEP</button>
+                <button onclick="restartGame()">Play Again</button>
+            </div>
+        </div>
+        
+        <div class="loading-screen" id="loadingScreen">
+            <div class="loading-content">
+                <h2>Loading the Room...</h2>
+                <div class="loading-spinner"></div>
+                <p>Preparing elephants for hiding...</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="simulator.js"></script>
+</body>
+</html>
